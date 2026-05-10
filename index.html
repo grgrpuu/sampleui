@@ -1,0 +1,225 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ticket Mock</title>
+
+  <style>
+    :root {
+      --brand-red: #D32F2F;
+      --text-main: #111111;
+      --text-sub: #666666;
+      --text-label: #777777;
+      --btn-active: #05807F;
+      --btn-used: #87EDAD;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Hiragino Kaku Gothic ProN",
+        "Hiragino Sans",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 18px;
+      text-align: center;
+    }
+
+    .brand {
+      color: var(--brand-red);
+      font-weight: 700;
+      font-size: 25px;
+      margin: 10px 0 14px;
+    }
+
+    .section {
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 22px;
+    }
+
+    .title-block {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .h1 {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 18px 0 8px;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .rows {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+      color: var(--text-sub);
+      font-size: 18px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .row div:first-child {
+      min-width: 100px;
+      color: var(--text-label);
+    }
+
+    .note {
+      max-width: 520px;
+      margin: 18px auto 22px;
+      color: var(--text-sub);
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .staff-note {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      color: var(--text-sub);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* ⬇️ 角丸を削除（四角に） */
+  .btn {
+  width: 100%;              /* 横をwrap幅いっぱいに */
+  margin: 16px auto 6px;
+  padding: 18px 16px;       /* ← 縦を少しタイトに */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 36px;          /* ← 文字サイズを調整 */
+  font-weight: 700;
+  border: 0;
+  border-radius: 0;         /* ← 角は四角のまま */
+  background: var(--btn-active);
+  color: #fff;
+  cursor: pointer;
+}
+
+    /* ✓の丸はそのまま */
+    .check {
+      width: 44px;
+      height: 44px;
+      border-radius: 80%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 45px;
+      font-weight: 80;
+      color: var(--btn-active);
+    }
+
+    .btn.used {
+      background: var(--btn-used);
+      cursor: default;
+    }
+
+    .btn.used .check {
+      color: var(--btn-used);
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 12px;
+      font-size: 20px;
+      color: #1F87F0;
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 36px;
+      color: #9a9a9a;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="brand">Whoop Japan Store</div>
+    <div class="section">当選内容</div>
+
+    <div class="title-block">
+      <div class="h1">個別写真撮影会【JUYEON】に当選！</div>
+      <div class="name">門脇 佳奈子 様</div>
+    </div>
+
+    <div class="rows">
+      <div class="row">
+        <div>イベント：</div>
+        <div>[THE BOYZ] 12/21(日) 東京1部個別特典会</div>
+      </div>
+      <div class="row">
+        <div>応募コード：</div>
+        <div>196693661</div>
+      </div>
+    </div>
+
+    <div class="note">
+      ※集合時間に遅れると当選無効となります。
+    </div>
+
+    <div id="staffNote" class="staff-note">
+      このボタンはスタッフ専用です。<br>
+      ご購入者の方は押さないでください。<br>
+      This button is for staff use only.<br>
+      Ticket purchasers: Please do not press.
+    </div>
+
+    <button id="useBtn" class="btn" type="button">
+      <span class="check">✓</span>
+      <span id="label">使用する</span>
+    </button>
+
+    <a class="back-link" href="#" onclick="return false;">
+      抽選結果一覧に戻る
+    </a>
+
+    <div class="footer">© 2026 RENI Inc.</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("useBtn");
+    const label = document.getElementById("label");
+    const staffNote = document.getElementById("staffNote");
+
+    btn.addEventListener("click", () => {
+      label.textContent = "利用済";
+      btn.classList.add("used");
+      btn.disabled = true;
+      staffNote.style.display = "none";
+    });
+  </script>
+</body>
+
+</html>
